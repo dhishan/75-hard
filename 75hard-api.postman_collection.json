@@ -1,0 +1,298 @@
+{
+  "info": {
+    "name": "75 Hard API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Programs",
+      "item": [
+        {
+          "name": "List Programs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/programs"
+          }
+        },
+        {
+          "name": "Get Program",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/programs/{{program_id}}"
+          }
+        },
+        {
+          "name": "Create Program",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/programs",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My 75 Hard\",\n  \"duration_days\": 75,\n  \"penalty_mode\": \"exponential\",\n  \"points_per_shield\": 1500,\n  \"max_shields_per_week\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Program",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/programs/{{program_id}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"duration_days\": 75,\n  \"penalty_mode\": \"exponential\",\n  \"points_per_shield\": 1500,\n  \"max_shields_per_week\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Program",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/programs/{{program_id}}"
+          }
+        },
+        {
+          "name": "Add Task to Program",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/programs/{{program_id}}/tasks",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"No added sugar\",\n  \"category\": \"nutrition\",\n  \"type\": \"boolean\",\n  \"is_required\": true,\n  \"completion_points\": 0,\n  \"bonus_points\": 0,\n  \"order\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Duration Task",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/programs/{{program_id}}/tasks",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Workout\",\n  \"category\": \"fitness\",\n  \"type\": \"duration\",\n  \"target_value\": 45,\n  \"target_direction\": \"min\",\n  \"unit\": \"min\",\n  \"is_required\": true,\n  \"completion_points\": 0,\n  \"bonus_points\": 50,\n  \"bonus_threshold_pct\": 1.5,\n  \"min_completion_pct\": 1.0,\n  \"order\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Budget Task",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/programs/{{program_id}}/tasks",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alcohol budget\",\n  \"category\": \"nutrition\",\n  \"type\": \"budget\",\n  \"total_budget\": 10,\n  \"target_direction\": \"max\",\n  \"unit\": \"beers\",\n  \"is_required\": true,\n  \"completion_points\": 0,\n  \"bonus_points\": 0,\n  \"order\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/programs/{{program_id}}/tasks/:task_id",
+            "variable": [{ "key": "task_id", "value": "" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Programs (Runs)",
+      "item": [
+        {
+          "name": "List My Runs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs"
+          }
+        },
+        {
+          "name": "Get Run",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}"
+          }
+        },
+        {
+          "name": "Start Run",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/user-programs",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_id\": \"{{program_id}}\",\n  \"start_date\": \"2025-03-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/user-programs/{{up_id}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Start Date",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/user-programs/{{up_id}}/start-date",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start_date\": \"2025-03-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Run",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/user-programs/{{up_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daily Logs",
+      "item": [
+        {
+          "name": "List All Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/logs"
+          }
+        },
+        {
+          "name": "Get Log for Date",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/logs/{{log_date}}"
+          }
+        },
+        {
+          "name": "Save Log (boolean tasks)",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/user-programs/{{up_id}}/logs/{{log_date}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task_completions\": [\n    {\n      \"task_id\": \"TASK_ID_HERE\",\n      \"completed\": true,\n      \"bonus_earned\": false,\n      \"points_earned\": 0,\n      \"evidence\": []\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Save Log (duration task)",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/user-programs/{{up_id}}/logs/{{log_date}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task_completions\": [\n    {\n      \"task_id\": \"TASK_ID_HERE\",\n      \"completed\": false,\n      \"logged_value\": 45,\n      \"logged_unit\": \"min\",\n      \"bonus_earned\": false,\n      \"points_earned\": 0,\n      \"evidence\": []\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Log",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/user-programs/{{up_id}}/logs/{{log_date}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stats",
+      "item": [
+        {
+          "name": "Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/summary"
+          }
+        },
+        {
+          "name": "Heatmap",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/stats/heatmap"
+          }
+        },
+        {
+          "name": "Streaks",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/stats/streaks"
+          }
+        },
+        {
+          "name": "Task Completion Rates",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/stats/task-rates"
+          }
+        },
+        {
+          "name": "Points Over Time",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/stats/points"
+          }
+        },
+        {
+          "name": "Weight Trend",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/stats/weight"
+          }
+        },
+        {
+          "name": "Penalty Log",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/penalty-log"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Budget",
+      "item": [
+        {
+          "name": "Get Budget State",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user-programs/{{up_id}}/budget/:task_id",
+            "variable": [{ "key": "task_id", "value": "" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "https://api.75hard.blueelephants.org/health",
+            "auth": { "type": "noauth" }
+          }
+        }
+      ]
+    }
+  ]
+}
